@@ -1,0 +1,43 @@
+name: Boiler weather control
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: boiler
+  cancel-in-progress: false
+
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore weather cache
+        uses: actions/cache@v4
+        with:
+          path: boiler/.cache
+          key: weather-${{ github.run_id }}
+          restore-keys: weather-
+      - name: Decide and switch the boiler
+        env:
+          TUYA_ACCESS_ID: ${{ secrets.TUYA_ACCESS_ID }}
+          TUYA_ACCESS_SECRET: ${{ secrets.TUYA_ACCESS_SECRET }}
+          TUYA_DEVICE_ID: ${{ secrets.TUYA_DEVICE_ID }}
+        run: python boiler/boiler_control.py
+      # GitHub disables scheduled workflows after 60 days without repository
+      # activity; re-enabling on every run keeps this one alive for years.
+      - name: Keep the schedule alive
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/boiler.yml/enable" || true

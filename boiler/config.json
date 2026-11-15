@@ -1,0 +1,37 @@
+{
+  "location": {
+    "name": "Givat Harel",
+    "latitude": 32.066,
+    "longitude": 35.262,
+    "timezone": "Asia/Jerusalem"
+  },
+  "quiet_hours": { "start": "02:00", "end": "04:00" },
+  "comfort": {
+    "min_temp_c": 45,
+    "heat_to_temp_c": 50,
+    "thermostat_temp_c": 60
+  },
+  "tank": {
+    "liters": 150,
+    "heater_kw": 2.5,
+    "heat_loss_w_per_k": 2.5
+  },
+  "solar": {
+    "collector_area_m2": 2.4,
+    "optical_efficiency": 0.6,
+    "loss_w_per_m2k": 6.0,
+    "lookahead_hours": 3
+  },
+  "usage": {
+    "comment": "Liters of shower-temperature (40C) water used per hour of day. Hours not listed = 0.",
+    "liters_at_40c_by_hour": {
+      "6": 30, "7": 50, "8": 20,
+      "12": 10, "13": 10,
+      "18": 20, "19": 40, "20": 50, "21": 50, "22": 30
+    }
+  },
+  "tuya": {
+    "endpoint": "https://openapi.tuyaeu.com",
+    "failsafe_countdown_seconds": 7200
+  }
+}
