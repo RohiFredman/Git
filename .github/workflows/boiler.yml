@@ -1,8 +1,10 @@
-name: Boiler weather control
+name: Boiler daily plan
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # Once a day, 20:00 UTC = 22:00 Israel winter time / 23:00 summer time.
+    # Plans tomorrow (and, as a backup, the day after) from the forecast.
+    - cron: "0 20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,7 +30,7 @@ jobs:
           path: boiler/.cache
           key: weather-${{ github.run_id }}
           restore-keys: weather-
-      - name: Decide and switch the boiler
+      - name: Plan tomorrow and write it to the switch
         env:
           TUYA_ACCESS_ID: ${{ secrets.TUYA_ACCESS_ID }}
           TUYA_ACCESS_SECRET: ${{ secrets.TUYA_ACCESS_SECRET }}
